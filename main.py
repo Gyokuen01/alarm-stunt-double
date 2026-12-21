@@ -1,3 +1,9 @@
+"""Write the one-line alarm excuse to the output directory.
+
+The line stays under the 140-character gate and is identical on
+every run, so the entry is fully deterministic.
+"""
+
 import os
 
 LINE = (
@@ -9,7 +15,8 @@ LINE = (
 def main():
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
-    assert 1 <= len(LINE) <= 140
+    if not 1 <= len(LINE) <= 140:
+        raise ValueError("line outside the 1-140 character gate")
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(LINE + "\n")
